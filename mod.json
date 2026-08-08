@@ -1,0 +1,14 @@
+{
+	"geode": "5.8.2",
+	"gd": {
+		"win": "2.2081"
+	},
+	"id": "anons.junipermatcha",
+	"name": "junipermatcha",
+	"version": "v1.0.0",
+	"developer": "anon",
+	"description": "",
+	"dependencies": {
+		"geode.node-ids": ">=v1.23.3"
+	}
+}
