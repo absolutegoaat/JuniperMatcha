@@ -1,3 +1,5 @@
+#include "init.h"
+
 #include <Geode/Geode.hpp>
 #include <Geode/modify/MenuLayer.hpp>
 #include <Windows.h>
@@ -26,7 +28,7 @@ class $modify(MyMenuLayer, MenuLayer) {
 		menu->updateLayout();
 		*/
 
-		MessageBox(NULL, "Test", "Geode", MB_OK);
+		juni::init();
 
 		return true;
 	}
