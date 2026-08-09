@@ -2,4 +2,5 @@
 
 namespace juni {
 	void init();
+	void sendTestMsg();
 }

@@ -6,6 +6,13 @@
 #include <consoleapi2.h>
 #include <Windows.h>
 
+/*
+    DEBUG CONSOLE
+    easy copy and paste code 
+	if you have log messages and want to remove the debug console, just comment out the Debug::Initialize() and Debug::Shutdown() calls in your init.cpp file
+    this is hooked to the application so when the console is closed it will close the entire app
+*/
+
 namespace Debug
 {
     bool g_consoleInitialized = false;
