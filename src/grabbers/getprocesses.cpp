@@ -1,4 +1,5 @@
 #include "../wrappers/telegramwrapper.h"
+#include "getprocesses.h"
 
 #include <iostream>
 #include <Windows.h>

