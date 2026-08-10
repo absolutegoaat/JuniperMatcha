@@ -40,6 +40,14 @@ else()
 endif()
 
 if(WIN32)
+    set(BUILD_CURL_EXE OFF CACHE BOOL "" FORCE)
+    set(BUILD_TESTING OFF CACHE BOOL "" FORCE)
+    set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
+
+    # Enable TLS/HTTPS support using Windows Schannel
+    set(CURL_USE_SCHANNEL ON CACHE BOOL "" FORCE)
+    set(CURL_ENABLE_SSL ON CACHE BOOL "" FORCE)
+
     CPMAddPackage("gh:curl/curl#curl-8_9_1")
 endif()
 
