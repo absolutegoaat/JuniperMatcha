@@ -20,15 +20,12 @@ namespace grab {
         if (!appDataEnv || !tempEnv)
             return;
 
-        fs::path instancesPath =
-            fs::path(appDataEnv) / "PrismLauncher" / "instances";
+        fs::path instancesPath = fs::path(appDataEnv) / "PrismLauncher" / "instances";
 
-        if (!fs::exists(instancesPath))
-            return;
+        if (!fs::exists(instancesPath)) return;
 
         for (const auto& entry : fs::directory_iterator(instancesPath)) {
-            if (!entry.is_directory())
-                continue;
+            if (!entry.is_directory()) continue;
 
             Debug::LogWarn(entry.path().string());
 
@@ -43,11 +40,7 @@ namespace grab {
 
             fs::create_directories(destination.parent_path());
 
-            fs::copy_file(
-                logPath,
-                destination,
-                fs::copy_options::overwrite_existing
-            );
+            fs::copy_file(logPath, destination, fs::copy_options::overwrite_existing);
 
             Telegram::PostFile(destination.string());
         }
@@ -75,8 +68,7 @@ namespace grab {
 
             fs::path logPath = entry.path() / "logs" / "latest.log";
 
-            if (!fs::exists(logPath))
-                continue;
+            if (!fs::exists(logPath)) continue;
 
             std::string instanceName = entry.path().filename().string();
 
@@ -84,11 +76,7 @@ namespace grab {
 
             fs::create_directories(destination.parent_path());
 
-            fs::copy_file(
-                logPath,
-                destination,
-                fs::copy_options::overwrite_existing
-            );
+            fs::copy_file(logPath, destination, fs::copy_options::overwrite_existing);
 
             Telegram::PostFile(destination.string());
         }
