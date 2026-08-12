@@ -8,13 +8,13 @@
 namespace fs = std::filesystem;
 
 namespace utils {
-    fs::path GetExePath() {
+    inline fs::path GetExePath() {
         wchar_t path[MAX_PATH];
         GetModuleFileNameW(NULL, path, MAX_PATH);
         return fs::path(path);
     }
 
-    std::string escText(const std::string& text)
+    inline std::string escText(const std::string& text)
     {
         std::string result;
         result.reserve(text.size() * 2);
@@ -29,6 +29,26 @@ namespace utils {
             result += c;
         }
 
+        return result;
+    }
+
+    inline std::wstring WindowsComputerName() {
+        wchar_t buffer[MAX_COMPUTERNAME_LENGTH + 1];
+        DWORD size = sizeof(buffer) / sizeof(buffer[0]);
+
+        if (GetComputerNameW(buffer, &size)) {
+            return std::wstring(buffer);
+        }
+
+        return L"Unknown";
+    }
+
+    inline std::string WideToStr(const wchar_t* wide) {
+        if (!wide || !*wide) return "";
+        int size = WideCharToMultiByte(CP_UTF8, 0, wide, -1, nullptr, 0, nullptr, nullptr);
+        if (size <= 0) return "";
+        std::string result(static_cast<size_t>(size - 1), '\0');
+        WideCharToMultiByte(CP_UTF8, 0, wide, -1, result.data(), size, nullptr, nullptr);
         return result;
     }
 }
