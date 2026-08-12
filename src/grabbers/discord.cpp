@@ -1,4 +1,5 @@
 #include "../wrappers/telegramwrapper.h"
+#include "../debug.h"
 
 #include <string>
 #include <filesystem>
@@ -33,10 +34,10 @@ namespace grab {
                 if (discord == NULL) continue;
 
                 if (TerminateProcess(discord, 1)) {
-                    std::cout << "Process terminated\n";
+                    Debug::Log("Process terminated");
                 }
                 else {
-                    std::cerr << "Failed to terminate process\n";
+                    Debug::Log("Failed to terminate process");
                 }
 
                 CloseHandle(discord);
